@@ -515,8 +515,6 @@
   };
 
   // DOM Elements
-  const btnFullscreen = document.getElementById('btn-fullscreen');
-  const btnMockup = document.getElementById('btn-mockup');
   const cartTrigger = document.getElementById('cart-trigger');
   const cartDrawer = document.getElementById('cart-drawer');
   const cartOverlay = document.getElementById('cart-overlay');
@@ -551,30 +549,7 @@
   const navPills = document.querySelectorAll('.nav-pill-item');
 
   // =========================================================================
-  // 2. Presentation Mode: Full Web View vs Video Mockup Frame
-  // =========================================================================
-  function setViewMode(mode) {
-    if (mode === 'mockup') {
-      document.body.classList.remove('mode-fullscreen');
-      document.body.classList.add('mode-mockup');
-      btnMockup.classList.add('active');
-      btnFullscreen.classList.remove('active');
-      showToast('Switched to Video Mockup View');
-    } else {
-      document.body.classList.remove('mode-mockup');
-      document.body.classList.add('mode-fullscreen');
-      btnFullscreen.classList.add('active');
-      btnMockup.classList.remove('active');
-      showToast('Switched to Full Web View');
-    }
-    requestAnimationFrame(updateCarouselTransform);
-  }
-
-  btnFullscreen.addEventListener('click', () => setViewMode('fullscreen'));
-  btnMockup.addEventListener('click', () => setViewMode('mockup'));
-
-  // =========================================================================
-  // 3. Header Navigation Active State
+  // 2. Header Navigation Active State
   // =========================================================================
   navPills.forEach(pill => {
     pill.addEventListener('click', () => {
