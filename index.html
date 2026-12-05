@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIKA PARIS • SKINCARE — Your Skin Breathe</title>
+  
+  <!-- Google Fonts: Editorial Serif + Clean Modern Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mode-fullscreen">
+
+  <!-- Top Studio Presentation Bar (Toggle between Full Website View & Video Mockup View) -->
+  <aside class="presentation-bar" aria-label="Display View Options">
+    <div class="presentation-info">
+      <span class="badge-live"><span class="pulse-dot"></span> LIVE SHOWCASE</span>
+      <span class="presentation-title"><strong>Mika Paris Skincare</strong> — "Your Skin Breathe" Design System</span>
+    </div>
+    <div class="presentation-controls">
+      <button type="button" class="view-btn active" id="btn-fullscreen" title="Full Width Browser View">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+        <span>Full Web View</span>
+      </button>
+      <button type="button" class="view-btn" id="btn-mockup" title="3D Floating Mockup as seen in Video Presentation">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Video Mockup View</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Shell Wrapper (Enables 3D Mockup Container Frame when active) -->
+  <div class="site-viewport-container" id="viewport-container">
+    <div class="browser-frame-chrome" id="browser-chrome" aria-hidden="true">
+      <div class="chrome-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <div class="chrome-address-bar">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>https://mikaparis.com/skincare</span>
+      </div>
+      <div class="chrome-actions">
+        <span class="chrome-tab-pill">Skincare UI</span>
+      </div>
+    </div>
+
+    <!-- MAIN APP CANVAS -->
+    <div class="main-canvas" id="main-canvas">
+
+      <!-- ======================================================== -->
+      <!-- 1. NAVIGATION BAR                                        -->
+      <!-- ======================================================== -->
+      <header class="site-header" id="site-header">
+        <div class="header-container">
+          <!-- Logo Brand -->
+          <a href="#hero" class="brand-logo" aria-label="Mika Paris Skincare Home">
+            <span class="brand-title">SKINCARE</span>
+            <span class="brand-sub">MIKA PARIS</span>
+          </a>
+
+          <!-- Center Segmented Pill Navigation -->
+          <nav class="pill-nav-container" aria-label="Main Navigation">
+            <ul class="nav-pills" role="tablist">
+              <li role="presentation">
+                <a href="#hero" class="nav-pill-item active" role="tab" aria-selected="true">Shop</a>
+              </li>
+              <li role="presentation">
+                <a href="#products-section" class="nav-pill-item" role="tab" aria-selected="false">Products</a>
+              </li>
+              <li role="presentation">
+                <a href="#health-section" class="nav-pill-item" role="tab" aria-selected="false">About us</a>
+              </li>
+              <li role="presentation">
+                <a href="#categories-section" class="nav-pill-item" role="tab" aria-selected="false">Gallery</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Right Action Utilities -->
+          <div class="header-utilities">
+            <!-- Search Icon -->
+            <button type="button" class="utility-btn" id="search-trigger" aria-label="Search products">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+
+            <!-- Wishlist Icon -->
+            <button type="button" class="utility-btn wishlist-icon-btn" id="wishlist-trigger" aria-label="Wishlist">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="badge-counter" id="wishlist-badge">0</span>
+            </button>
+
+            <!-- Cart Drawer Trigger -->
+            <button type="button" class="utility-btn cart-icon-btn" id="cart-trigger" aria-label="View Shopping Cart">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="badge-counter" id="cart-badge">2</span>
+            </button>
+
+            <!-- Hamburger Menu Button -->
+            <button type="button" class="utility-btn menu-toggle-btn" id="menu-toggle" aria-label="Toggle Navigation Menu">
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+              <span class="hamburger-line"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+          <ul class="mobile-nav-list">
+            <li><a href="#hero" class="mobile-nav-link">Shop</a></li>
+            <li><a href="#products-section" class="mobile-nav-link">Products</a></li>
+            <li><a href="#health-section" class="mobile-nav-link">About Us</a></li>
+            <li><a href="#categories-section" class="mobile-nav-link">Gallery</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- ======================================================== -->
+      <!-- 2. HERO SECTION: "Your Skin Breathe"                     -->
+      <!-- ======================================================== -->
+      <section class="hero-section" id="hero">
+        <div class="hero-container">
+
+          <!-- Left Side: Editorial Typography & Bento Grid -->
+          <div class="hero-left-col">
+            
+            <!-- Headline Block -->
+            <div class="hero-headline-wrap">
+              <h1 class="hero-display-title">
+                <span class="title-line title-line-1">Your Skin</span>
+                <span class="title-line title-line-2">Breathe</span>
+              </h1>
+              
+              <!-- CTA Pill Button + Organic Scribble Doodle -->
+              <div class="hero-cta-group">
+                <a href="#products-section" class="btn-pill-cta">
+                  <span>Shop Now</span>
+                  <span class="btn-arrow-circle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </span>
+                </a>
+                
+                <!-- Hand-drawn Scribble Doodle SVG Accent -->
+                <div class="hero-doodle-arrow" aria-hidden="true">
+                  <svg width="74" height="42" viewBox="0 0 74 42" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12C18 3 42 2 54 16C62 25 56 38 42 36C32 34 32 20 46 16C58 13 67 22 69 31"/>
+                    <path d="M63 31L70 33L71 25"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bento Grid: 4 Complementary Interactive Cards -->
+            <div class="hero-bento-grid">
+              
+              <!-- Bento Card 1: Pastel Pink Best Selling -->
+              <div class="bento-card bento-pink" id="bento-best-selling" role="button" tabindex="0">
+                <div class="bento-pink-inner">
+                  <h2 class="bento-pink-title">
+                    Best Selling<br>Products
+                  </h2>
+                  <div class="bento-pink-bottom">
+                    <span class="bento-action-label">View Products</span>
+                    <span class="circle-btn-white">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bento Card 2: Community / Avatars -->
+              <div class="bento-card bento-community">
+                <div class="avatar-stack">
+                  <div class="avatar-circle">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=140&h=140&q=80" alt="Customer avatar" loading="lazy">
+                  </div>
+                  <div class="avatar-circle">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=140&h=140&q=80" alt="Customer avatar" loading="lazy">
+                  </div>
+                  <div class="avatar-circle">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=140&h=140&q=80" alt="Customer avatar" loading="lazy">
+                  </div>
+                </div>
+                <div class="bento-community-bottom">
+                  <a href="#health-section" class="bento-link">
+                    <span>Learn More</span>
+                    <span class="circle-btn-subtle">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Bento Card 3: 5.2K Star Reviews -->
+              <div class="bento-card bento-reviews">
+                <div class="reviews-metric">5.2K</div>
+                <div class="star-rating" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <div class="reviews-caption">5 star reviews from our clients</div>
+              </div>
+
+              <!-- Bento Card 4: Geometric Signature Wireframe & Slogan -->
+              <div class="bento-card bento-tech">
+                <div class="signature-loop-icon" aria-hidden="true">
+                  <!-- Characteristic Triple/Double Capsule Loop SVG from video -->
+                  <svg width="68" height="34" viewBox="0 0 88 44" fill="none" stroke="#222222" stroke-width="2.5" stroke-linecap="round">
+                    <rect x="2" y="6" width="32" height="32" rx="16" />
+                    <rect x="28" y="6" width="32" height="32" rx="16" />
+                    <rect x="54" y="6" width="32" height="32" rx="16" />
+                  </svg>
+                </div>
+                <p class="bento-tech-text">innovative technology<br>before your eyes</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Side: Big Glowing Portrait Image Card with Floating Pill -->
+          <div class="hero-right-col">
+            <div class="hero-portrait-card">
+              <div class="portrait-img-wrap">
+                <!-- High-res photo matching the radiant smiling woman with cream dabs -->
+                <img 
+                  src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85" 
+                  alt="Radiant smiling woman with nourishing skincare cream dabs" 
+                  class="portrait-photo"
+                  loading="eager"
+                  fetchpriority="high"
+                >
+                <div class="portrait-overlay-gradient"></div>
+              </div>
+
+              <!-- Floating Action Overlay Pill on Image -->
+              <div class="floating-portrait-badge">
+                <a href="#products-section" class="badge-arrow-btn" aria-label="Take care of your skin">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+                <div class="badge-texts">
+                  <span class="badge-heading">Take Care Your Skin</span>
+                  <span class="badge-sub">See Our Latest Products</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- 3. SECTION 2: "Shop By Categories"                       -->
+      <!-- ======================================================== -->
+      <section class="categories-section" id="categories-section">
+        
+        <!-- Subtle Pill Grid Geometric Background Pattern -->
+        <div class="pill-pattern-bg" aria-hidden="true">
+          <div class="pill-grid-row">
+            <span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span>
+          </div>
+          <div class="pill-grid-row offset">
+            <span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span>
+          </div>
+          <div class="pill-grid-row">
+            <span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span><span class="pill-outline"></span>
+          </div>
+        </div>
+
+        <div class="categories-container">
+          
+          <!-- Section Title with Spinning Circular Badge Stamp -->
+          <div class="categories-header-wrap">
+            <h2 class="section-editorial-title">
+              Shop By Categories
+            </h2>
+            
+            <!-- Rotating Circular Stamp: "• NATURAL INGREDIENTS • ORGANIC BEAUTY •" -->
+            <div class="rotating-badge-wrap" title="100% Certified Organic Formula">
+              <div class="badge-spinner">
+                <svg viewBox="0 0 100 100" class="spinner-svg" aria-hidden="true">
+                  <path id="circlePathCategories" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none" />
+                  <text font-size="8.8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" letter-spacing="2.2" fill="#111111">
+                    <textPath href="#circlePathCategories" startOffset="0%">
+                      • NATURAL INGREDIENTS • ORGANIC BEAUTY •
+                    </textPath>
+                  </text>
+                </svg>
+                <div class="spinner-center-dot">
+                  <span class="dot-core"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel / Arched Cards Showcase -->
+          <div class="categories-cards-carousel">
+            
+            <!-- Carousel Nav Button Left -->
+            <button type="button" class="carousel-arrow-btn prev-btn" id="cat-prev-btn" aria-label="Previous Category">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <!-- 3 Category Cards -->
+            <div class="category-cards-track" id="category-cards-track">
+              
+              <!-- Category Card 1: Cleansers & Essences -->
+              <div class="category-card" data-category="cleansers">
+                <div class="category-card-inner">
+                  <div class="cat-image-frame">
+                    <img 
+                      src="https://images.unsplash.com/photo-1608248597359-52899478f683?auto=format&fit=crop&w=700&q=80" 
+                      alt="Mineral Cleansers with Himalayan salt rocks" 
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="cat-content-bottom">
+                    <span class="cat-tag">01 • Cleansers</span>
+                    <h3 class="cat-title">Purifying Mineral Balm</h3>
+                    <a href="#products-section" class="btn-cat-shop" data-filter="skincare">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category Card 2 (Active Center): Serums & Elixirs -->
+              <div class="category-card active-featured" data-category="serums">
+                <div class="category-card-inner">
+                  <div class="cat-image-frame">
+                    <img 
+                      src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80" 
+                      alt="Botanical Serum with dried botanicals" 
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="cat-content-bottom">
+                    <span class="cat-tag">02 • Treatments</span>
+                    <h3 class="cat-title">Hydra-Cellular Serum</h3>
+                    <a href="#products-section" class="btn-cat-shop active" data-filter="skincare">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Category Card 3: Nourishing Oils -->
+              <div class="category-card" data-category="oils">
+                <div class="category-card-inner">
+                  <div class="cat-image-frame">
+                    <img 
+                      src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80" 
+                      alt="Golden organic face oil in warm light" 
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="cat-content-bottom">
+                    <span class="cat-tag">03 • Radiance</span>
+                    <h3 class="cat-title">Sun-Infused Glow Oil</h3>
+                    <a href="#products-section" class="btn-cat-shop" data-filter="skincare">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Carousel Nav Button Right -->
+            <button type="button" class="carousel-arrow-btn next-btn" id="cat-next-btn" aria-label="Next Category">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- 4. SECTION 3: "Take Look at New Products"                 -->
+      <!-- ======================================================== -->
+      <section class="products-section" id="products-section">
+        <div class="products-container">
+
+          <!-- Section Top Bar -->
+          <div class="products-header-grid">
+            <div class="header-titles">
+              <h2 class="editorial-dual-title">
+                <span class="dual-left">Take Look at</span>
+                <span class="dual-right">New Products</span>
+              </h2>
+              <p class="subtitle-tech">innovative technology before your eyes</p>
+            </div>
+
+            <div class="header-action">
+              <button type="button" class="btn-pill-cta pill-see-all" id="btn-see-all">
+                <span>See All</span>
+                <span class="btn-arrow-circle">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Filter Tabs -->
+          <div class="filter-tabs-wrapper">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-tab-pill" data-filter="all" role="tab" aria-selected="false">New In</button>
+              <button type="button" class="filter-tab-pill active" data-filter="skincare" role="tab" aria-selected="true">Skincare</button>
+              <button type="button" class="filter-tab-pill" data-filter="haircare" role="tab" aria-selected="false">Haircare</button>
+              <button type="button" class="filter-tab-pill" data-filter="handcare" role="tab" aria-selected="false">Handcare</button>
+            </div>
+          </div>
+
+          <!-- Products 3-Card Grid -->
+          <div class="products-grid" id="products-grid">
+            
+            <!-- Product Item 1 -->
+            <article class="product-card" data-category="skincare" data-id="p1" data-price="48.00" data-name="Active Botanical Dropper Serum">
+              <div class="card-media-wrap">
+                <img 
+                  src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=750&q=80" 
+                  alt="Amber bottle on white pedestal with orchids" 
+                  class="product-thumb"
+                  loading="lazy"
+                >
+                <!-- Wishlist Heart Button -->
+                <button type="button" class="btn-wishlist-heart" aria-label="Save to Wishlist" data-id="p1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <!-- Quick View Overlay Pill -->
+                <button type="button" class="btn-quick-view" data-product="p1">Quick View</button>
+              </div>
+              <div class="product-info-bar">
+                <div class="product-meta">
+                  <h3 class="product-title">Botanical Cell Serum</h3>
+                  <span class="product-price">$48.00</span>
+                </div>
+                <button type="button" class="btn-add-cart-pill" data-id="p1" aria-label="Add to cart">
+                  <span>Add</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product Item 2 -->
+            <article class="product-card" data-category="skincare" data-id="p2" data-price="38.00" data-name="Purifying Balancing Toner Triple">
+              <div class="card-media-wrap">
+                <img 
+                  src="https://images.unsplash.com/photo-1556228722-d0b9d0d7a5b3?auto=format&fit=crop&w=750&q=80" 
+                  alt="Minimalist skincare pump bottles set" 
+                  class="product-thumb"
+                  loading="lazy"
+                >
+                <button type="button" class="btn-wishlist-heart" aria-label="Save to Wishlist" data-id="p2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button type="button" class="btn-quick-view" data-product="p2">Quick View</button>
+              </div>
+              <div class="product-info-bar">
+                <div class="product-meta">
+                  <h3 class="product-title">Deep Hydra Cleanser</h3>
+                  <span class="product-price">$38.00</span>
+                </div>
+                <button type="button" class="btn-add-cart-pill" data-id="p2" aria-label="Add to cart">
+                  <span>Add</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Product Item 3 -->
+            <article class="product-card" data-category="skincare" data-id="p3" data-price="54.00" data-name="Ceramide Velvet Barrier Cream">
+              <div class="card-media-wrap">
+                <img 
+                  src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=750&q=80" 
+                  alt="Velvet skincare cream tube with dried florals in sun" 
+                  class="product-thumb"
+                  loading="lazy"
+                >
+                <button type="button" class="btn-wishlist-heart" aria-label="Save to Wishlist" data-id="p3">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button type="button" class="btn-quick-view" data-product="p3">Quick View</button>
+              </div>
+              <div class="product-info-bar">
+                <div class="product-meta">
+                  <h3 class="product-title">Ceramide Barrier Balm</h3>
+                  <span class="product-price">$54.00</span>
+                </div>
+                <button type="button" class="btn-add-cart-pill" data-id="p3" aria-label="Add to cart">
+                  <span>Add</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Bottom Pagination Pill Indicator -->
+          <div class="slider-pagination-wrap" aria-label="Products slide navigation">
+            <span class="page-pill active" title="Page 1"></span>
+            <span class="page-dot" title="Page 2"></span>
+            <span class="page-dot" title="Page 3"></span>
+            <span class="page-dot" title="Page 4"></span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- 5. SECTION 4: "The Health of Your Body"                  -->
+      <!-- ======================================================== -->
+      <section class="health-section" id="health-section">
+        <div class="health-container">
+
+          <!-- Section Centered Grand Title -->
+          <div class="health-title-wrap">
+            <h2 class="editorial-grand-center">The Health of<br>Your Body</h2>
+          </div>
+
+          <!-- Interactive Highlight Showcase Grid -->
+          <div class="health-showcase-grid">
+            
+            <!-- Left Highlight: 100% Organic Products + Connected Pill Shape -->
+            <div class="health-left-info">
+              <div class="organic-badge-text">
+                <span class="organic-percent">100% Organic</span>
+                <span class="organic-sub">Products</span>
+              </div>
+              
+              <!-- Characteristic Connected Pill/Cloud Geometry -->
+              <div class="connected-pill-symbol" aria-hidden="true">
+                <svg width="104" height="48" viewBox="0 0 104 48" fill="none" stroke="#222222" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="2" y="8" width="46" height="32" rx="16" />
+                  <rect x="36" y="8" width="46" height="32" rx="16" />
+                  <circle cx="25" cy="24" r="5" fill="#222" />
+                  <circle cx="59" cy="24" r="5" fill="#222" />
+                </svg>
+              </div>
+
+              <p class="organic-description">
+                Formulated exclusively with bioactive cold-pressed botanical extracts, micro-algae peptides, and skin-identical lipids. Free from parabens, synthetic perfumes, and mineral oils.
+              </p>
+            </div>
+
+            <!-- Center Focal Point: Circular Porthole with Rotating "GET IN TOUCH" Stamp -->
+            <div class="health-center-portal">
+              <div class="portal-circle-frame">
+                
+                <!-- Rotating Text Ring around Circle -->
+                <div class="portal-rotating-ring">
+                  <svg viewBox="0 0 300 300" class="ring-svg" aria-hidden="true">
+                    <defs>
+                      <path id="circlePathPortal" d="M 150, 150 m -112, 0 a 112,112 0 1,1 224,0 a 112,112 0 1,1 -224,0" />
+                    </defs>
+                    <text font-size="16" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" letter-spacing="4.5" fill="#18181B">
+                      <textPath href="#circlePathPortal" startOffset="0%">
+                        GET IN TOUCH • GET IN TOUCH • GET IN TOUCH • 
+                      </textPath>
+                    </text>
+                  </svg>
+                </div>
+
+                <!-- Glowing Eye & Baby's Breath Flower Window -->
+                <div class="portal-image-mask">
+                  <img 
+                    src="https://images.unsplash.com/photo-1512290900672-1f55b9a89669?auto=format&fit=crop&w=700&q=85" 
+                    alt="Radiant healthy skin framed by delicate white florals" 
+                    loading="lazy"
+                  >
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Visual: Dual Arched Pill Skincare Bottles + Playful Squiggle -->
+            <div class="health-right-visuals">
+              
+              <!-- Hand-drawn 'W' Squiggle Accent Doodle -->
+              <div class="doodle-w-accent" aria-hidden="true">
+                <svg width="44" height="28" viewBox="0 0 44 28" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6L14 22L24 6L34 22L40 10"/>
+                </svg>
+              </div>
+
+              <!-- Two Vertical Arched Pill Cutouts -->
+              <div class="arched-pills-duo">
+                
+                <!-- Pill Cutout 1: Rose Quartz Essence -->
+                <div class="arched-pill-card pill-card-1">
+                  <img 
+                    src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" 
+                    alt="Luxury pink cosmetic bottle" 
+                    loading="lazy"
+                  >
+                  <div class="pill-badge-tag">Gentle Restoring</div>
+                </div>
+
+                <!-- Pill Cutout 2: Golden Radiance Dropper -->
+                <div class="arched-pill-card pill-card-2">
+                  <img 
+                    src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" 
+                    alt="Amber serum bottle" 
+                    loading="lazy"
+                  >
+                  <div class="pill-badge-tag">Bioactive Shield</div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- 6. SECTION 5: KINETIC MARQUEE RIBBON                     -->
+      <!-- ======================================================== -->
+      <section class="marquee-ribbon-section" aria-label="Brand Philosophy Marquee">
+        <div class="marquee-wrapper">
+          
+          <!-- Marquee Track Row 1: Forward Motion -->
+          <div class="marquee-track track-forward">
+            <div class="marquee-content">
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+            </div>
+            <!-- Duplicate for Seamless Infinite CSS Loop -->
+            <div class="marquee-content" aria-hidden="true">
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Marquee Track Row 2: Reverse Motion -->
+          <div class="marquee-track track-reverse">
+            <div class="marquee-content">
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+            </div>
+            <!-- Duplicate for Seamless Infinite CSS Loop -->
+            <div class="marquee-content" aria-hidden="true">
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-outline">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+              <span class="marquee-item text-bold">Your Skin Breathe</span>
+              <span class="marquee-item icon-pill">
+                <svg width="52" height="24" viewBox="0 0 52 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="22" height="18" rx="9"/><rect x="18" y="3" width="22" height="18" rx="9"/></svg>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- 7. SECTION 6: EDITORIAL DARK FOOTER                      -->
+      <!-- ======================================================== -->
+      <footer class="luxury-dark-footer" id="site-footer">
+        
+        <!-- Smooth Arched Top Edge Transition with Back-To-Top Pill -->
+        <div class="footer-top-edge">
+          <button type="button" class="back-to-top-pill" id="back-to-top" aria-label="Scroll back to top">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+        </div>
+
+        <div class="footer-inner-container">
+          
+          <div class="footer-main-row">
+            
+            <!-- Footer Col 1: Brand & Mission -->
+            <div class="footer-col footer-col-brand">
+              <div class="footer-logo">
+                <span class="logo-text">SKINCARE</span>
+                <span class="logo-sub">MIKA PARIS</span>
+              </div>
+              <p class="footer-mission-text">
+                we want to change the skincare industry for the better.
+              </p>
+              
+              <div class="footer-socials-wrap">
+                <span class="socials-label">Follow us</span>
+                <div class="social-icons">
+                  <a href="#instagram" class="social-icon" aria-label="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </a>
+                  <a href="#pinterest" class="social-icon" aria-label="Pinterest">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polygon points="5 12 12 19 19 12"/></svg>
+                  </a>
+                  <a href="#twitter" class="social-icon" aria-label="X / Twitter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                  </a>
+                  <a href="#linkedin" class="social-icon" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Col 2: Navigation Links -->
+            <div class="footer-col footer-col-nav">
+              <ul class="footer-link-list">
+                <li><a href="#hero">shop</a></li>
+                <li><a href="#help">help</a></li>
+                <li><a href="#services">services</a></li>
+                <li><a href="#health-section">company</a></li>
+                <li><a href="#careers">careers</a></li>
+                <li><a href="#products-section">product</a></li>
+              </ul>
+            </div>
+
+            <!-- Footer Col 3: Newsletter & Information -->
+            <div class="footer-col footer-col-newsletter">
+              <h3 class="newsletter-title">GET The Last Information From US</h3>
+              <p class="newsletter-desc">
+                The best knowledge for advice on choosing your best skincare with an art geometry vibe designed exclusively according to human needs and ease.
+              </p>
+
+              <form class="newsletter-pill-form" id="newsletter-form">
+                <input 
+                  type="email" 
+                  class="newsletter-input" 
+                  placeholder="Your Email Id" 
+                  required 
+                  aria-label="Email address for skincare updates"
+                  autocomplete="email"
+                >
+                <button type="submit" class="newsletter-submit-btn" aria-label="Subscribe to Newsletter">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </form>
+            </div>
+
+          </div>
+
+          <!-- Bottom Micro Copyright Bar -->
+          <div class="footer-bottom-bar">
+            <span class="copyright-text">© 2026 MIKA PARIS SKINCARE. All rights reserved.</span>
+            <div class="legal-links">
+              <a href="#privacy">Privacy Policy</a>
+              <span class="sep">•</span>
+              <a href="#terms">Terms of Service</a>
+              <span class="sep">•</span>
+              <a href="#cookies">Cookie Preferences</a>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SLIDE-OUT CART DRAWER                                    -->
+  <!-- ======================================================== -->
+  <div class="cart-drawer-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
+    <div class="cart-drawer-header">
+      <div class="drawer-title-wrap">
+        <h2 class="drawer-title">Your Cart</h2>
+        <span class="drawer-item-count" id="cart-drawer-count">(2 items)</span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="cart-close" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Indicator -->
+    <div class="shipping-bar-wrap">
+      <div class="shipping-label">
+        <span id="shipping-msg">You are $14 away from <strong>Free Shipping!</strong></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="shipping-progress" style="width: 75%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Item List -->
+    <div class="cart-items-list" id="cart-items-container">
+      <!-- Default Items matching video -->
+      <div class="cart-item-row" data-id="p1">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=160&q=80" alt="Botanical Cell Serum" class="cart-thumb">
+        <div class="cart-details">
+          <h4 class="cart-name">Botanical Cell Serum</h4>
+          <span class="cart-size">50ml / 1.7 fl oz</span>
+          <div class="cart-pricing-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn btn-dec" data-id="p1" aria-label="Decrease quantity">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn btn-inc" data-id="p1" aria-label="Increase quantity">+</button>
+            </div>
+            <span class="cart-price">$48.00</span>
+          </div>
+        </div>
+        <button type="button" class="btn-remove-item" data-id="p1" aria-label="Remove item">×</button>
+      </div>
+
+      <div class="cart-item-row" data-id="p2">
+        <img src="https://images.unsplash.com/photo-1556228722-d0b9d0d7a5b3?auto=format&fit=crop&w=160&q=80" alt="Deep Hydra Cleanser" class="cart-thumb">
+        <div class="cart-details">
+          <h4 class="cart-name">Deep Hydra Cleanser</h4>
+          <span class="cart-size">120ml / 4.0 fl oz</span>
+          <div class="cart-pricing-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn btn-dec" data-id="p2" aria-label="Decrease quantity">−</button>
+              <span class="qty-num">1</span>
+              <button type="button" class="qty-btn btn-inc" data-id="p2" aria-label="Increase quantity">+</button>
+            </div>
+            <span class="cart-price">$38.00</span>
+          </div>
+        </div>
+        <button type="button" class="btn-remove-item" data-id="p2" aria-label="Remove item">×</button>
+      </div>
+    </div>
+
+    <!-- Cart Drawer Footer Checkout -->
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span class="subtotal-val" id="cart-subtotal">$86.00</span>
+      </div>
+      <p class="cart-tax-notice">Taxes and worldwide insured shipping calculated at checkout.</p>
+      <button type="button" class="btn-checkout-pill" id="btn-checkout">
+        <span>Proceed to Checkout</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+      <div class="payment-guarantee">
+        <span>🔒 256-bit Secure Encryption • 30-Day Clean Guarantee</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- QUICK VIEW MODAL DIALOG                                  -->
+  <!-- ======================================================== -->
+  <dialog class="quick-view-dialog" id="quick-view-dialog">
+    <div class="dialog-inner-card">
+      <button type="button" class="dialog-close-btn" id="quick-view-close" aria-label="Close dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="dialog-split-body">
+        <div class="dialog-img-col">
+          <img src="" alt="Product preview" id="dialog-img" class="dialog-photo">
+        </div>
+        <div class="dialog-info-col">
+          <span class="dialog-tag">Mika Paris Certified Organic</span>
+          <h2 class="dialog-title" id="dialog-title">Product Title</h2>
+          <div class="dialog-rating">★★★★★ <span>(4.9 / 5 from 348 reviews)</span></div>
+          <div class="dialog-price" id="dialog-price">$48.00</div>
+          <p class="dialog-desc" id="dialog-desc">
+            A high-potency cellular regeneration treatment formulated to fortify the lipid barrier, replenish moisture reserves, and reveal naturally illuminated, calm skin.
+          </p>
+          <div class="dialog-attributes">
+            <div class="attr-item"><strong>Texture:</strong> Lightweight silky emulsion</div>
+            <div class="attr-item"><strong>Aroma:</strong> Wild chamomile, neroli & fresh botanical dew</div>
+          </div>
+          <div class="dialog-cta-wrap">
+            <button type="button" class="btn-pill-cta dialog-add-btn" id="dialog-add-btn">
+              <span>Add to Cart</span>
+              <span class="btn-arrow-circle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================== -->
+  <!-- SEARCH OVERLAY                                           -->
+  <!-- ======================================================== -->
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div class="search-modal-card">
+      <div class="search-modal-header">
+        <input type="text" class="search-modal-input" id="search-input" placeholder="Search skincare, ingredients, serums..." autofocus>
+        <button type="button" class="search-modal-close" id="search-close" aria-label="Close search">×</button>
+      </div>
+      <div class="search-results-list" id="search-results">
+        <span class="search-hint">Suggested: Botanical Cell Serum, Hydra Cleanser, Barrier Cream, Glow Oil</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
+
