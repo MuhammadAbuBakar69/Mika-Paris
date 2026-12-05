@@ -12,8 +12,8 @@ An award-winning, luxury editorial skincare e-commerce website inspired by conte
 
 2. **Refined Editorial Header**:
    - Minimalist `SKINCARE • MIKA PARIS` logo.
-   - Floating segmented pill navigation: `Shop`, `Products`, `About us`, `Gallery`.
-   - Utility triggers: Instant Search, Wishlist counter, and Slide-out Cart with dynamic badge counter.
+   - Floating segmented pill navigation: `Shop`, `Products`, `Facial Kits`, `About us`.
+   - Utility triggers: Instant live product Search, Wishlist modal view & counter, and Slide-out Cart with dynamic badge counter.
 
 3. **Hero Section ("Your Skin Breathe")**:
    - Grand editorial serif display headline.
@@ -28,16 +28,17 @@ An award-winning, luxury editorial skincare e-commerce website inspired by conte
 4. **Section 2: "Shop By Categories"**:
    - Centered editorial title with an animated rotating circular badge: `• NATURAL INGREDIENTS • ORGANIC BEAUTY •`.
    - Pill-grid geometric background pattern.
-   - 3 arched luxury product cards (Cleansers, Treatments, Glowing Oils) with interactive carousel controls.
+   - 4 category cards (*Active Face Washes*, *Bio-Active Serums*, *Scrubs & Enzyme Masks*, *SPF 30 & Body Care*) with interactive sliding carousel controls that filter and jump to the catalog.
 
-5. **Section 3: "Take Look at New Products"**:
+5. **Section 3: "Take Look at New Products" & Signature Facial Kits**:
    - Two-tone split editorial headline + "See All" pill button.
-   - Interactive category filter tabs: `New In`, `Skincare`, `Haircare`, `Handcare`.
+   - Interactive category filter tabs: `All Collection (26)`, `Serums (8)`, `Face Wash & Cleansers (6)`, `Masks & Scrubs (6)`, `Body & SPF 30 (6)`.
+   - Proportion-matched studio framing (`3:4` for Serums, `1:1` for Cleansers/Masks/Body, `10:7` for wide 4-Step and 5-Step Signature Facial Kits) displaying all 28 Mika Paris product assets in `img/`.
    - Product cards featuring:
      - Wishlist heart toggle with interactive counters.
-     - "Quick View" modal dialog.
+     - "Quick View" modal dialog with uncropped studio framing, key benefits, and skin profile.
      - "Add to Cart" pill button.
-     - Pagination dot indicator with active pill.
+     - Quick-jump category dots at the bottom.
 
 6. **Section 4: "The Health of Your Body"**:
    - "100% Organic Products" highlight with connected capsule symbol.
